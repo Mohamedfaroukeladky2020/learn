@@ -1,7 +1,8 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Auth\SocialAuthController;
 
 
 Route::get('/dashboard', function () {
@@ -15,6 +16,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/', function () {
         return view('welcome');
     });
+
 });
 
 require __DIR__.'/auth.php';
+
+    Route::get('/facebook', [SocialAuthController::class, 'facebookRedirect']);
+Route::get('/facebook/callback', [SocialAuthController::class, 'facebookCallback']);
+
